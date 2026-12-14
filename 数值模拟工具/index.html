@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>资源模拟器 · 群岛远征</title>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="../游戏源码/engine.js"></script>
+  <script defer src="simulation.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../index.html">
+      <svg viewBox="0 0 52 52" width="45" height="45" aria-hidden="true">
+        <circle cx="26" cy="26" r="20" stroke="#ffcb60" stroke-width="3" fill="#144460"/>
+        <path fill="#fff3cd" d="M26 0l2 16 16-8-8 16 16 2-16 2 8 16-16-8-2 16-2-16-16 8 8-16L0 26l16-2L8 8l16 8Z"/>
+        <path fill="#eb863f" d="M36 9 31 30 16 43 21 22Z"/>
+        <circle cx="26" cy="26" r="3" fill="#143c54"/>
+      </svg>
+      群岛远征
+    </a>
+    <a href="../index.html" class="back">← 返回海图</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>资源模拟器</h1>
+      <p>调节建筑等级，看看哪种资源会最先满仓。</p>
+    </div>
+    <div class="layout">
+      <form>
+        <div class="row"><h2>建筑配置</h2><button id="reset" type="button">恢复初始等级</button></div>
+        <div id="sliders"></div>
+        <p class="note">两组均使用开局库存。仅计算自然生产，不扣升级成本，不计探索奖励，也不会修改游戏存档。</p>
+      </form>
+      <section>
+        <div class="row chart-head">
+          <h2>库存走势</h2>
+          <div class="tabs" role="group" aria-label="资源种类">
+            <button value="wood" aria-pressed="true">木材</button>
+            <button value="stone" aria-pressed="false">石材</button>
+            <button value="gold" aria-pressed="false">金币</button>
+          </div>
+        </div>
+        <div class="metrics" aria-live="polite">
+          <div>期末库存<strong id="stock"></strong></div>
+          <div>每秒产量<strong id="rate"></strong></div>
+          <div>首次满仓<strong id="full"></strong></div>
+          <div>溢出损失<strong id="lost"></strong></div>
+        </div>
+        <div class="plot">
+          <div class="legend"><span>当前配置</span><span>全 1 级</span></div>
+          <svg id="chart" role="img"></svg>
+        </div>
+        <p id="insight"></p>
+      </section>
+    </div>
+    <p id="error" role="alert"></p>
+  </main>
+</body>
+</html>

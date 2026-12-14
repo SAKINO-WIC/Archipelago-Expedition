@@ -1,0 +1,7 @@
+/求职材料/
+node_modules/
+output/
+*.log
+.env*
+Thumbs.db
+.DS_Store
